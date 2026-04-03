@@ -9,19 +9,21 @@ const message = ref('Tasks App')
 const tasks = ref<Task[]>([])
 const filter = ref<TaskFilter>('all')
 
-const totalDone = computed(() => tasks.value.reduce((total, task) => task.done ? total + 1 : total, 0))
+const totalDone = computed(() =>
+  tasks.value.reduce((total, task) => (task.done ? total + 1 : total), 0),
+)
 
 const filteredTasks = computed(() => {
   switch (filter.value) {
-    case "all":
-      return tasks.value;
-    case "done":
-      return tasks.value.filter((task) => task.done);
-    case "todo":
-      return tasks.value.filter((task) => !task.done);
+    case 'all':
+      return tasks.value
+    case 'done':
+      return tasks.value.filter((task) => task.done)
+    case 'todo':
+      return tasks.value.filter((task) => !task.done)
   }
 
-  return tasks.value;
+  return tasks.value
 })
 
 function addTask(newTask: string) {
@@ -48,23 +50,22 @@ function removeTask(id: string) {
 }
 
 function setFilter(value: TaskFilter) {
-  filter.value = value;
+  filter.value = value
 }
-
 </script>
 
 <template>
-  <main >
+  <main>
     <h1>{{ message }}</h1>
     <TaskForm @add-task="addTask" />
     <h3 v-if="!tasks.length">Add a task to get started.</h3>
-    <h3 v-else >{{ totalDone }} / {{ tasks.length }} tasks completed.</h3>
+    <h3 v-else>{{ totalDone }} / {{ tasks.length }} tasks completed.</h3>
     <div v-if="tasks.length" class="button-container">
       <FilterButton filter="all" @set-filter="setFilter" />
       <FilterButton filter="todo" @set-filter="setFilter" />
       <FilterButton filter="done" @set-filter="setFilter" />
     </div>
-    <TaskList :tasks="filteredTasks" @toggle-done="toggleDone" @remove-task="removeTask"/>
+    <TaskList :tasks="filteredTasks" @toggle-done="toggleDone" @remove-task="removeTask" />
   </main>
 </template>
 

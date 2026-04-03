@@ -1,7 +1,7 @@
-export type Task ={
-  id: string;
-  title: string;
-  done: boolean;
+export type Task = {
+  id: string
+  title: string
+  done: boolean
 }
 
-export type TaskFilter = 'all' | 'todo' | 'done';
+export type TaskFilter = 'all' | 'todo' | 'done'
